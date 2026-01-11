@@ -204,19 +204,43 @@ body.dark .card { background: #123d2a; color: #e6fff2; }
   100% { transform: rotate(360deg) translateX(0); }
 }
 
-  </style>
+/* HERO REDESIGN */ .hero{ display:flex; align-items:center; justify-content:space-between; gap:40px; width:90%; max-width:1200px; }
+
+.dna-gif{ width:420px; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,0.4); animation:floatDNA 4s ease-in-out infinite; }
+
+@keyframes floatDNA{ 0%{transform:translateY(0)} 50%{transform:translateY(-20px)} 100%{transform:translateY(0)} }
+
+.hero-text h1{ font-size:4rem; background:linear-gradient(90deg,#00ffcc,#2ecc71,#00ffcc); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+.tagline{ font-size:1.4rem; margin:10px 0 20px; }
+
+.hero-card{ background:rgba(255,255,255,0.95); padding:25px 30px; border-radius:18px; box-shadow:0 20px 40px rgba(0,0,0,0.25); line-height:1.8; animation:cardPop 1.2s ease; }
+
+@keyframes cardPop{ from{transform:scale(0.9);opacity:0} to{transform:scale(1);opacity:1} }
+
+@media(max-width:900px){ .hero{flex-direction:column;text-align:center} .dna-gif{width:300px} }
+
+</style>
 </head>
 <body>  <div class="navbar">
     <span>BIOTECH • XI</span>
     <div class="toggle" onclick="toggleMode()">Toggle Lab Mode</div>
-  </div>  <div class="dna" id="dna"></div>  <div class="cover-wrapper" id="coverWrapper">
-    <div class="cover" id="cover">
-      <div class="cover-front">
+  </div>  <div class="dna" id="dna"></div>  <div class="cover-wrapper">
+    <div class="hero">
+      <img src="https://i.pinimg.com/originals/d9/40/0e/d9400efc339e09c64c4f2ec4ecc873b2.gif" class="dna-gif" alt="DNA Animation">
+      <div class="hero-text">
         <h1>Biotechnology</h1>
-        <p class="tagline">Where Biology Meets Technology</p>
-        <p class="subtitle">Investigatory Project – Class XI</p>
-        <p><strong>Subject:</strong> Biology</p>
-      </div><div class="cover-back">
+        <p class="tagline">Powering the Future of Life</p>
+        <div class="hero-card">
+          <p><strong>Name:</strong> Saugat Baraiely</p>
+          <p><strong>Class:</strong> XI Science B</p>
+          <p><strong>Roll No:</strong> 21</p>
+          <p><strong>School:</strong> Airforce School Bagdogra</p>
+          <p><strong>Teacher:</strong> Shalini Prakash Rai</p>
+        </div>
+      </div>
+    </div>
+  </div><div class="cover-back">
     <p><strong>Name:</strong> Saugat Baraiely</p>
     <p><strong>Class:</strong> XI SCIENCE B</p>
     <p><strong>Roll No:</strong> 21</p>
