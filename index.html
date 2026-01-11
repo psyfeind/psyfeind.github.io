@@ -129,9 +129,87 @@ footer {
   color: white;
 }
 
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(15,81,50,0.9);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  z-index: 999;
+  backdrop-filter: blur(8px);
+}
+
+.navbar span { font-weight: bold; letter-spacing: 1px; }
+
+.toggle {
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #2ecc71;
+  color: #0f5132;
+  font-size: 0.9rem;
+}
+
+body.dark {
+  background: #0b1f16;
+  color: #e6fff2;
+}
+
+body.dark section h2 { color: #2ecc71; }
+body.dark .card { background: #123d2a; color: #e6fff2; }
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.stat {
+  background: linear-gradient(135deg, #2ecc71, #0f5132);
+  color: white;
+  padding: 30px;
+  border-radius: 18px;
+  font-size: 1.4rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.stat span { font-size: 2.5rem; display: block; }
+
+/* HELIX */
+.helix {
+  position: relative;
+  height: 200px;
+  margin: 60px auto;
+}
+
+.helix div {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 30px;
+  background: #2ecc71;
+  animation: helix 3s infinite ease-in-out;
+}
+
+@keyframes helix {
+  0% { transform: rotate(0deg) translateX(0); }
+  50% { transform: rotate(180deg) translateX(40px); }
+  100% { transform: rotate(360deg) translateX(0); }
+}
+
   </style>
 </head>
-<body>  <div class="dna" id="dna"></div>  <!-- COVER PAGE -->  <div class="cover-wrapper" id="coverWrapper">
+<body>  <div class="navbar">
+    <span>BIOTECH • XI</span>
+    <div class="toggle" onclick="toggleMode()">Toggle Lab Mode</div>
+  </div>  <div class="dna" id="dna"></div>  <div class="cover-wrapper" id="coverWrapper">
     <div class="cover" id="cover">
       <div class="cover-front">
         <h1>Biotechnology</h1>
@@ -163,12 +241,26 @@ footer {
       <li>Bibliography</li>
     </ul>
   </section>  <!-- SHOWCASE -->  <section>
-    <h2>Biotechnology Showcase</h2>
-    <div class="card-container">
-      <div class="card"><strong>Medical Biotechnology</strong><br>Production of insulin, vaccines and antibiotics.</div>
-      <div class="card"><strong>Agricultural Biotechnology</strong><br>Genetically modified crops for higher yield.</div>
-      <div class="card"><strong>Environmental Biotechnology</strong><br>Waste treatment and pollution control.</div>
-    </div>
+    <h2>Biotechnology Showcase</h2><div class="helix">
+  <div style="animation-delay:0s"></div>
+  <div style="animation-delay:0.3s"></div>
+  <div style="animation-delay:0.6s"></div>
+  <div style="animation-delay:0.9s"></div>
+  <div style="animation-delay:1.2s"></div>
+</div>
+
+<div class="card-container">
+  <div class="card"><strong>Medical Biotechnology</strong><br>Insulin, vaccines, gene therapy.</div>
+  <div class="card"><strong>Agricultural Biotechnology</strong><br>GM crops, pest resistance.</div>
+  <div class="card"><strong>Environmental Biotechnology</strong><br>Bioremediation, waste treatment.</div>
+</div>
+
+<div class="stats">
+  <div class="stat"><span>90%</span>Vaccines use biotech</div>
+  <div class="stat"><span>70%</span>Increase in crop yield</div>
+  <div class="stat"><span>60%</span>Cleaner waste treatment</div>
+</div>
+
   </section>  <!-- CAREERS -->  <section>
     <h2>Future Career Scope</h2>
     <p>Biotechnology offers careers in research, medicine, agriculture and pharmaceuticals with growing demand worldwide.</p>
@@ -182,15 +274,15 @@ footer {
   </section>  <footer>
     Biotechnology Investigatory Project – Class XI
   </footer>  <script>
-    // Cover flip on scroll
+    // Cover flip
     window.addEventListener('scroll', () => {
       const cover = document.getElementById('cover');
       if (window.scrollY > 50) cover.classList.add('flipped');
     });
 
-    // Dynamic DNA animation generation
+    // DNA background
     const dna = document.getElementById('dna');
-    for (let i = 0; i < 120; i++) {
+    for (let i = 0; i < 150; i++) {
       const strand = document.createElement('div');
       strand.className = 'strand';
       strand.style.left = Math.random() * 100 + '%';
@@ -200,22 +292,27 @@ footer {
       dna.appendChild(strand);
     }
 
-    // Smooth reveal animation
+    // Reveal animation
     const sections = document.querySelectorAll('section');
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.transform = 'translateY(0)';
-          entry.target.style.opacity = '1';
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.transform = 'translateY(0)';
+          e.target.style.opacity = '1';
         }
       });
     }, { threshold: 0.2 });
 
-    sections.forEach(sec => {
-      sec.style.transform = 'translateY(40px)';
-      sec.style.opacity = '0';
-      sec.style.transition = 'all 0.8s ease';
-      observer.observe(sec);
+    sections.forEach(s => {
+      s.style.transform = 'translateY(60px)';
+      s.style.opacity = '0';
+      s.style.transition = 'all 1s ease';
+      observer.observe(s);
     });
+
+    // Dark mode
+    function toggleMode() {
+      document.body.classList.toggle('dark');
+    }
   </script></body>
 </html>
