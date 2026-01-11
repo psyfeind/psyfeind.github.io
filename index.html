@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biotechnology Investigatory Project</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4fff7;
+      color: #1f3d2b;
+    }/* COVER PAGE */
+.cover-wrapper {
+  height: 100vh;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f5132, #2ecc71);
+  overflow: hidden;
+}
+
+/* DNA ANIMATION */
+.dna {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.strand {
+  position: absolute;
+  width: 4px;
+  height: 20px;
+  background: rgba(255,255,255,0.6);
+  animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0.3; }
+  50% { transform: translateY(-20px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0.3; }
+}
+
+.cover {
+  width: 85%;
+  max-width: 900px;
+  height: 85%;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+  padding: 40px;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.cover.flipped { transform: rotateY(180deg); }
+
+.cover-front, .cover-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  top: 0; left: 0;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.cover-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cover-front h1 {
+  font-size: 3.2rem;
+  background: linear-gradient(90deg, #0f5132, #2ecc71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cover-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+section {
+  padding: 80px 12%;
+}
+
+h2 {
+  border-left: 6px solid #2ecc71;
+  padding-left: 12px;
+  color: #0f5132;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 30px rgba(0,0,0,0.15);
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  background: #0f5132;
+  color: white;
+}
+
+  </style>
+</head>
+<body>  <!-- COVER PAGE -->  <div class="cover-wrapper" id="coverWrapper">
+    <div class="cover" id="cover">
+      <div class="cover-front">
+        <h1>Biotechnology</h1>
+        <p>Investigatory Project – Class XI</p>
+        <p><strong>Subject:</strong> Biology</p>
+      </div><div class="cover-back">
+    <p><strong>Name:</strong> _______________________</p>
+    <p><strong>Class:</strong> XI</p>
+    <p><strong>Roll No:</strong> __________</p>
+    <p><strong>School:</strong> _______________________</p>
+    <p><strong>Teacher:</strong> _______________________</p>
+    <p><strong>Session:</strong> 2025–26</p>
+  </div>
+</div>
+
+  </div>  <!-- ACKNOWLEDGEMENT -->  <section>
+    <h2>Acknowledgement</h2>
+    <p>I would like to express my sincere gratitude to my biology teacher for guidance and support. I also thank my school and parents for providing resources and encouragement to complete this biotechnology investigatory project successfully.</p>
+  </section>  <!-- CONTENT / INDEX -->  <section>
+    <h2>Content</h2>
+    <ul>
+      <li>Introduction to Biotechnology</li>
+      <li>Applications in Daily Life</li>
+      <li>Major Fields of Biotechnology</li>
+      <li>Career Scope</li>
+      <li>Advantages and Concerns</li>
+      <li>Conclusion</li>
+      <li>Bibliography</li>
+    </ul>
+  </section>  <!-- SHOWCASE -->  <section>
+    <h2>Biotechnology Showcase</h2>
+    <div class="card-container">
+      <div class="card"><strong>Medical Biotechnology</strong><br>Production of insulin, vaccines and antibiotics.</div>
+      <div class="card"><strong>Agricultural Biotechnology</strong><br>Genetically modified crops for higher yield.</div>
+      <div class="card"><strong>Environmental Biotechnology</strong><br>Waste treatment and pollution control.</div>
+    </div>
+  </section>  <!-- CAREERS -->  <section>
+    <h2>Future Career Scope</h2>
+    <p>Biotechnology offers careers in research, medicine, agriculture and pharmaceuticals with growing demand worldwide.</p>
+  </section>  <!-- BIBLIOGRAPHY -->  <section>
+    <h2>Bibliography</h2>
+    <ul>
+      <li>NCERT Biology Class XI</li>
+      <li>WHO Biotechnology Resources</li>
+      <li>www.britannica.com</li>
+    </ul>
+  </section>  <footer>
+    Biotechnology Investigatory Project – Class XI
+  </footer>  <script>
+    window.addEventListener('scroll', () => {
+      const cover = document.getElementById('cover');
+      if (window.scrollY > 50) {
+        cover.classList.add('flipped');
+      }
+    });
+  </script></body>
+</html>
